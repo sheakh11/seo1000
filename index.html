@@ -1,0 +1,2546 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toolizy Pro - منصة الأدوات الذكية الاحترافية</title>
+    <meta name="description" content="منصة الأدوات الذكية الأكثر تقدماً - 100+ أداة احترافية لإدارة الملفات والصور والمستندات والذكاء الاصطناعي">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔧</text></svg>">
+    
+    <!-- Google Fonts - Arabic Support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --primary-light: #e0e7ff;
+            --secondary-color: #8b5cf6;
+            --secondary-hover: #7c3aed;
+            --accent-color: #06b6d4;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --error-color: #ef4444;
+            
+            /* Background Colors */
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --bg-surface: #ffffff;
+            --bg-overlay: rgba(0, 0, 0, 0.5);
+            
+            /* Text Colors */
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-white: #ffffff;
+            
+            /* Border Colors */
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            --border-dark: #64748b;
+            
+            /* Shadows */
+            --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            
+            /* Border Radius */
+            --radius-xs: 4px;
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-2xl: 20px;
+            --radius-full: 9999px;
+            
+            /* Transitions */
+            --transition-fast: all 0.15s ease-out;
+            --transition-normal: all 0.3s ease-out;
+            --transition-slow: all 0.5s ease-out;
+            
+            /* Spacing */
+            --space-xs: 4px;
+            --space-sm: 8px;
+            --space-md: 16px;
+            --space-lg: 24px;
+            --space-xl: 32px;
+            --space-2xl: 48px;
+            --space-3xl: 64px;
+            
+            /* Font Sizes */
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.125rem;
+            --text-xl: 1.25rem;
+            --text-2xl: 1.5rem;
+            --text-3xl: 1.875rem;
+            --text-4xl: 2.25rem;
+            --text-5xl: 3rem;
+            --text-6xl: 3.75rem;
+            
+            /* Z-Index */
+            --z-dropdown: 1000;
+            --z-sticky: 1020;
+            --z-fixed: 1030;
+            --z-modal: 1040;
+            --z-popover: 1050;
+            --z-tooltip: 1060;
+            --z-toast: 1070;
+        }
+
+        /* Dark Theme */
+        [data-theme="dark"] {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --bg-surface: #1e293b;
+            --bg-overlay: rgba(0, 0, 0, 0.7);
+            
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #64748b;
+            
+            --border-light: #334155;
+            --border-medium: #475569;
+            --border-dark: #64748b;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Cairo', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            font-weight: 400;
+            overflow-x: hidden;
+        }
+
+        /* Layout Components */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        .container-wide {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 var(--space-md);
+        }
+
+        /* Header Styles */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: var(--z-fixed);
+            transition: var(--transition-normal);
+        }
+
+        [data-theme="dark"] .header {
+            background: rgba(15, 23, 42, 0.95);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 70px;
+            gap: var(--space-lg);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: var(--text-xl);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xl);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+            list-style: none;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            transition: var(--transition-fast);
+            position: relative;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--primary-color);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition-normal);
+        }
+
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: var(--space-sm);
+            padding: 12px 24px;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: white;
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-secondary);
+            transform: translateY(-1px);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border-light);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .theme-toggle {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: var(--radius-full);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: var(--radius-md);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+            background: var(--bg-primary);
+        }
+
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: var(--space-3xl) 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dashboard-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .dashboard-header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .dashboard-title {
+            font-size: var(--text-5xl);
+            font-weight: 800;
+            margin-bottom: var(--space-md);
+            background: linear-gradient(45deg, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-subtitle {
+            font-size: var(--text-xl);
+            opacity: 0.9;
+            margin-bottom: var(--space-xl);
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--space-lg);
+            margin-top: var(--space-2xl);
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: var(--text-3xl);
+            font-weight: 800;
+            margin-bottom: var(--space-sm);
+        }
+
+        .stat-label {
+            opacity: 0.8;
+            font-size: var(--text-sm);
+        }
+
+        .dashboard-content {
+            padding: var(--space-3xl) 0;
+        }
+
+        /* Category Navigation */
+        .category-nav {
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-light);
+            padding: var(--space-lg) 0;
+            position: sticky;
+            top: 70px;
+            z-index: var(--z-sticky);
+        }
+
+        .category-nav-content {
+            display: flex;
+            align-items: center;
+            gap: var(--space-md);
+            overflow-x: auto;
+            padding-bottom: var(--space-sm);
+        }
+
+        .category-nav::-webkit-scrollbar {
+            height: 4px;
+        }
+
+        .category-nav::-webkit-scrollbar-track {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+        }
+
+        .category-nav::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: var(--radius-full);
+        }
+
+        .category-tab {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 12px 20px;
+            border: none;
+            border-radius: var(--radius-full);
+            background: transparent;
+            color: var(--text-secondary);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition-normal);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .category-tab:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .category-tab.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Tools Grid */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--space-lg);
+            padding: var(--space-2xl) 0;
+        }
+
+        .tool-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-xl);
+            padding: var(--space-xl);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            position: relative;
+            overflow: hidden;
+            group: hover;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-color);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: scaleX(0);
+            transition: var(--transition-normal);
+        }
+
+        .tool-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .tool-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: var(--text-2xl);
+            margin-bottom: var(--space-lg);
+            color: white;
+            position: relative;
+        }
+
+        .tool-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: var(--radius-lg);
+            transition: var(--transition-normal);
+        }
+
+        .tool-card:nth-child(6n+1) .tool-icon::before {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .tool-card:nth-child(6n+2) .tool-icon::before {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .tool-card:nth-child(6n+3) .tool-icon::before {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .tool-card:nth-child(6n+4) .tool-icon::before {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+        }
+
+        .tool-card:nth-child(6n+5) .tool-icon::before {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+
+        .tool-card:nth-child(6n+6) .tool-icon::before {
+            background: linear-gradient(135deg, #06b6d4, #0891b2);
+        }
+
+        .tool-title {
+            font-size: var(--text-lg);
+            font-weight: 700;
+            margin-bottom: var(--space-sm);
+            color: var(--text-primary);
+        }
+
+        .tool-description {
+            color: var(--text-secondary);
+            font-size: var(--text-sm);
+            margin-bottom: var(--space-md);
+            line-height: 1.5;
+        }
+
+        .tool-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--space-xs);
+        }
+
+        .tool-tag {
+            padding: 4px 8px;
+            background: var(--bg-tertiary);
+            color: var(--text-muted);
+            border-radius: var(--radius-full);
+            font-size: var(--text-xs);
+            font-weight: 500;
+        }
+
+        /* Modal Styles */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--bg-overlay);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: var(--z-modal);
+            padding: var(--space-lg);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-normal);
+        }
+
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: var(--bg-surface);
+            border-radius: var(--radius-2xl);
+            box-shadow: var(--shadow-2xl);
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            transform: scale(0.9) translateY(20px);
+            transition: var(--transition-normal);
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-xl);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .modal-title {
+            font-size: var(--text-2xl);
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .modal-close {
+            width: 40px;
+            height: 40px;
+            border: none;
+            border-radius: var(--radius-full);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition-normal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: var(--space-xl);
+        }
+
+        /* Upload Area */
+        .upload-area {
+            border: 2px dashed var(--border-medium);
+            border-radius: var(--radius-lg);
+            padding: var(--space-2xl);
+            text-align: center;
+            transition: var(--transition-normal);
+            cursor: pointer;
+            margin-bottom: var(--space-xl);
+        }
+
+        .upload-area:hover,
+        .upload-area.dragover {
+            border-color: var(--primary-color);
+            background: var(--primary-light);
+        }
+
+        .upload-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto var(--space-lg);
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-xl);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: var(--text-3xl);
+        }
+
+        .upload-text {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: var(--space-sm);
+        }
+
+        .upload-subtext {
+            color: var(--text-secondary);
+            margin-bottom: var(--space-lg);
+        }
+
+        .upload-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 12px 24px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition-normal);
+        }
+
+        .upload-btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Settings Panel */
+        .settings-panel {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            margin-bottom: var(--space-xl);
+        }
+
+        .settings-title {
+            font-size: var(--text-lg);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+        }
+
+        .setting-item {
+            margin-bottom: var(--space-lg);
+        }
+
+        .setting-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: var(--space-sm);
+            color: var(--text-primary);
+        }
+
+        .setting-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            font-size: var(--text-base);
+            transition: var(--transition-fast);
+        }
+
+        .setting-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .setting-range {
+            width: 100%;
+            height: 8px;
+            border-radius: var(--radius-full);
+            background: var(--bg-tertiary);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .setting-range::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .setting-range::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+            border: none;
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            margin-bottom: var(--space-lg);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            border-radius: var(--radius-full);
+            transition: width 0.3s ease;
+            width: 0%;
+        }
+
+        /* Result Area */
+        .result-area {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl);
+            text-align: center;
+            margin-top: var(--space-xl);
+        }
+
+        .result-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: var(--radius-md);
+            margin-bottom: var(--space-md);
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            padding: 12px 24px;
+            background: var(--success-color);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--radius-md);
+            font-weight: 600;
+            transition: var(--transition-normal);
+        }
+
+        .download-btn:hover {
+            background: #059669;
+            transform: translateY(-2px);
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: var(--space-md);
+            margin-top: var(--space-xl);
+        }
+
+        .btn-large {
+            padding: 16px 32px;
+            font-size: var(--text-lg);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-light);
+            padding: var(--space-3xl) 0 var(--space-xl);
+            margin-top: var(--space-3xl);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: var(--space-2xl);
+            margin-bottom: var(--space-2xl);
+        }
+
+        .footer-section h3 {
+            font-size: var(--text-lg);
+            font-weight: 700;
+            margin-bottom: var(--space-md);
+            color: var(--text-primary);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: var(--space-sm);
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-light);
+            padding-top: var(--space-lg);
+            text-align: center;
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .slide-in-right {
+            animation: slideInRight 0.6s ease-out;
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .mobile-menu-toggle {
+                display: flex;
+            }
+            
+            .container,
+            .container-wide {
+                padding: 0 var(--space-sm);
+            }
+            
+            .tools-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+                gap: var(--space-md);
+            }
+            
+            .dashboard-title {
+                font-size: var(--text-4xl);
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                height: 60px;
+            }
+            
+            .dashboard {
+                margin-top: 60px;
+                min-height: calc(100vh - 60px);
+            }
+            
+            .category-nav {
+                top: 60px;
+            }
+            
+            .dashboard-header {
+                padding: var(--space-2xl) 0;
+            }
+            
+            .dashboard-title {
+                font-size: var(--text-3xl);
+            }
+            
+            .dashboard-subtitle {
+                font-size: var(--text-lg);
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                margin: var(--space-sm);
+                max-height: calc(100vh - 32px);
+            }
+            
+            .modal-header,
+            .modal-body {
+                padding: var(--space-lg);
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .dashboard-title {
+                font-size: var(--text-2xl);
+            }
+            
+            .tool-card {
+                padding: var(--space-lg);
+            }
+            
+            .upload-area {
+                padding: var(--space-xl);
+            }
+            
+            .upload-icon {
+                width: 60px;
+                height: 60px;
+                font-size: var(--text-2xl);
+            }
+        }
+
+        /* Utility Classes */
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+        .text-left { text-align: left; }
+        
+        .hidden { display: none; }
+        .block { display: block; }
+        .inline { display: inline; }
+        .inline-block { display: inline-block; }
+        
+        .w-full { width: 100%; }
+        .h-full { height: 100%; }
+        
+        .mt-0 { margin-top: 0; }
+        .mt-1 { margin-top: var(--space-xs); }
+        .mt-2 { margin-top: var(--space-sm); }
+        .mt-3 { margin-top: var(--space-md); }
+        .mt-4 { margin-top: var(--space-lg); }
+        .mt-5 { margin-top: var(--space-xl); }
+        
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: var(--space-xs); }
+        .mb-2 { margin-bottom: var(--space-sm); }
+        .mb-3 { margin-bottom: var(--space-md); }
+        .mb-4 { margin-bottom: var(--space-lg); }
+        .mb-5 { margin-bottom: var(--space-xl); }
+        
+        .p-0 { padding: 0; }
+        .p-1 { padding: var(--space-xs); }
+        .p-2 { padding: var(--space-sm); }
+        .p-3 { padding: var(--space-md); }
+        .p-4 { padding: var(--space-lg); }
+        .p-5 { padding: var(--space-xl); }
+        
+        .font-light { font-weight: 300; }
+        .font-normal { font-weight: 400; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .font-bold { font-weight: 700; }
+        .font-extrabold { font-weight: 800; }
+        .font-black { font-weight: 900; }
+        
+        .text-xs { font-size: var(--text-xs); }
+        .text-sm { font-size: var(--text-sm); }
+        .text-base { font-size: var(--text-base); }
+        .text-lg { font-size: var(--text-lg); }
+        .text-xl { font-size: var(--text-xl); }
+        .text-2xl { font-size: var(--text-2xl); }
+        .text-3xl { font-size: var(--text-3xl); }
+        .text-4xl { font-size: var(--text-4xl); }
+        .text-5xl { font-size: var(--text-5xl); }
+        .text-6xl { font-size: var(--text-6xl); }
+        
+        .text-primary { color: var(--text-primary); }
+        .text-secondary { color: var(--text-secondary); }
+        .text-muted { color: var(--text-muted); }
+        .text-white { color: var(--text-white); }
+        .text-success { color: var(--success-color); }
+        .text-warning { color: var(--warning-color); }
+        .text-error { color: var(--error-color); }
+        
+        .bg-primary { background-color: var(--bg-primary); }
+        .bg-secondary { background-color: var(--bg-secondary); }
+        .bg-tertiary { background-color: var(--bg-tertiary); }
+        .bg-surface { background-color: var(--bg-surface); }
+        
+        .rounded-sm { border-radius: var(--radius-sm); }
+        .rounded-md { border-radius: var(--radius-md); }
+        .rounded-lg { border-radius: var(--radius-lg); }
+        .rounded-xl { border-radius: var(--radius-xl); }
+        .rounded-2xl { border-radius: var(--radius-2xl); }
+        .rounded-full { border-radius: var(--radius-full); }
+        
+        .shadow-sm { box-shadow: var(--shadow-sm); }
+        .shadow-md { box-shadow: var(--shadow-md); }
+        .shadow-lg { box-shadow: var(--shadow-lg); }
+        .shadow-xl { box-shadow: var(--shadow-xl); }
+        .shadow-2xl { box-shadow: var(--shadow-2xl); }
+        
+        .transition { transition: var(--transition-normal); }
+        .transition-fast { transition: var(--transition-fast); }
+        .transition-slow { transition: var(--transition-slow); }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="#" class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-tools"></i>
+                    </div>
+                    <span>Toolizy Pro</span>
+                </a>
+                
+                <nav class="nav">
+                    <ul class="nav-links">
+                        <li><a href="#" class="nav-link active" data-section="dashboard">لوحة القيادة</a></li>
+                        <li><a href="#" class="nav-link" data-section="tools">الأدوات</a></li>
+                        <li><a href="#" class="nav-link" data-section="analytics">التحليلات</a></li>
+                        <li><a href="#" class="nav-link" data-section="settings">الإعدادات</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="header-actions">
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="btn btn-primary btn-sm">تسجيل الدخول</button>
+                    <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboardSection">
+        <div class="dashboard-header">
+            <div class="container">
+                <div class="dashboard-header-content" data-aos="fade-up">
+                    <h1 class="dashboard-title">مرحباً بك في Toolizy Pro</h1>
+                    <p class="dashboard-subtitle">منصة الأدوات الذكية الأكثر تقدماً في العالم العربي</p>
+                    
+                    <div class="dashboard-stats">
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="stat-number">100+</div>
+                            <div class="stat-label">أداة ذكية</div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="stat-number">10</div>
+                            <div class="stat-label">فئات متخصصة</div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="stat-number">24/7</div>
+                            <div class="stat-label">دعم متواصل</div>
+                        </div>
+                        <div class="stat-card" data-aos="fade-up" data-aos-delay="400">
+                            <div class="stat-number">100%</div>
+                            <div class="stat-label">مجاني</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dashboard-content">
+            <div class="container">
+                <!-- Recent Tools -->
+                <div class="section-header mb-5">
+                    <h2 class="section-title">الأدوات الأكثر استخداماً</h2>
+                    <p class="section-subtitle">الأدوات التي يستخدمها فريقك كثيراً</p>
+                </div>
+                
+                <div class="tools-grid" id="recentTools">
+                    <!-- Recent tools will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Category Navigation -->
+    <nav class="category-nav" id="categoryNav">
+        <div class="container-wide">
+            <div class="category-nav-content" id="categoryTabs">
+                <!-- Category tabs will be populated by JavaScript -->
+            </div>
+        </div>
+    </nav>
+
+    <!-- Tools Section -->
+    <section class="tools-section" id="toolsSection" style="display: none;">
+        <div class="container">
+            <!-- Search and Filter -->
+            <div class="tools-header mb-5">
+                <div class="search-bar">
+                    <div class="search-input-wrapper">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" class="search-input" placeholder="ابحث عن الأداة التي تحتاجها..." id="searchInput">
+                    </div>
+                    <div class="filter-dropdown">
+                        <button class="filter-btn" id="filterBtn">
+                            <i class="fas fa-filter"></i>
+                            <span>تصفية</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools Grid -->
+            <div class="tools-grid" id="toolsGrid">
+                <!-- Tools will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Analytics Section -->
+    <section class="analytics-section" id="analyticsSection" style="display: none;">
+        <div class="container">
+            <div class="section-header mb-5">
+                <h2 class="section-title">التحليلات والإحصائيات</h2>
+                <p class="section-subtitle">تتبع أداء استخدامك للأدوات</p>
+            </div>
+            
+            <div class="analytics-grid">
+                <!-- Analytics content will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Settings Section -->
+    <section class="settings-section" id="settingsSection" style="display: none;">
+        <div class="container">
+            <div class="section-header mb-5">
+                <h2 class="section-title">الإعدادات</h2>
+                <p class="section-subtitle">خصص تجربتك مع Toolizy Pro</p>
+            </div>
+            
+            <div class="settings-grid">
+                <!-- Settings content will be populated by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tool Modal -->
+    <div class="modal" id="toolModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">اسم الأداة</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- Tool content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Toolizy Pro</h3>
+                    <p>منصة الأدوات الذكية الأكثر تقدماً في العالم العربي. نقدم حلولاً مبتكرة لجميع احتياجاتك التقنية.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الأدوات</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">أدوات الصور</a></li>
+                        <li><a href="#">أدوات PDF</a></li>
+                        <li><a href="#">أدوات التطوير</a></li>
+                        <li><a href="#">أدوات SEO</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الدعم</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">مركز المساعدة</a></li>
+                        <li><a href="#">الأسئلة الشائعة</a></li>
+                        <li><a href="#">اتصل بنا</a></li>
+                        <li><a href="#">تقرير خطأ</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>الشركة</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">من نحن</a></li>
+                        <li><a href="#">فريق العمل</a></li>
+                        <li><a href="#">المدونة</a></li>
+                        <li><a href="#">الوظائف</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 Toolizy Pro. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out',
+            once: true,
+            offset: 100
+        });
+
+        // Theme Management
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        const savedTheme = localStorage.getItem('theme') || 'light';
+
+        body.setAttribute('data-theme', savedTheme);
+        updateThemeIcon();
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon();
+        });
+
+        function updateThemeIcon() {
+            const currentTheme = body.getAttribute('data-theme');
+            const icon = themeToggle.querySelector('i');
+            icon.className = currentTheme === 'light' ? 'fas fa-moon' : 'fas fa-sun';
+        }
+
+        // Navigation Management
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = {
+            'dashboard': document.getElementById('dashboardSection'),
+            'tools': document.getElementById('toolsSection'),
+            'analytics': document.getElementById('analyticsSection'),
+            'settings': document.getElementById('settingsSection')
+        };
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = link.getAttribute('data-section');
+                showSection(section);
+                
+                // Update active nav link
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+
+        function showSection(sectionName) {
+            // Hide all sections
+            Object.values(sections).forEach(section => {
+                section.style.display = 'none';
+            });
+            
+            // Show selected section
+            if (sections[sectionName]) {
+                sections[sectionName].style.display = 'block';
+            }
+            
+            // Hide/show category nav
+            const categoryNav = document.getElementById('categoryNav');
+            categoryNav.style.display = sectionName === 'tools' ? 'block' : 'none';
+        }
+
+        // Tools Data
+        const toolsData = {
+            // Image Tools
+            'image-compressor': {
+                title: 'ضغط الصور',
+                description: 'ضغط الصور بجودة عالية لتقليل حجم الملف',
+                icon: 'fas fa-compress',
+                category: 'image',
+                tags: ['صور', 'ضغط', 'JPEG', 'PNG']
+            },
+            'image-converter': {
+                title: 'تحويل الصور',
+                description: 'تحويل الصور بين صيغ مختلفة (JPG, PNG, WebP, SVG)',
+                icon: 'fas fa-exchange-alt',
+                category: 'image',
+                tags: ['تحويل', 'JPG', 'PNG', 'WebP']
+            },
+            'image-resizer': {
+                title: 'تغيير حجم الصور',
+                description: 'تغيير أبعاد الصور بدقة مخصصة',
+                icon: 'fas fa-expand-arrows-alt',
+                category: 'image',
+                tags: ['أبعاد', 'دقة', 'مقاس']
+            },
+            'image-cropper': {
+                title: 'قص الصور',
+                description: 'قص الصور بدقة وإضافة تأثيرات',
+                icon: 'fas fa-crop',
+                category: 'image',
+                tags: ['قص', 'اقتصاص', 'دقة']
+            },
+            'image-watermark': {
+                title: 'إضافة علامة مائية',
+                description: 'إضافة علامة مائية نصية أو صورة',
+                icon: 'fas fa-stamp',
+                category: 'image',
+                tags: ['علامة مائية', 'نص', 'صورة']
+            },
+            'image-filter': {
+                title: 'فلاتر الصور',
+                description: 'تطبيق فلاتر وتأثيرات متنوعة',
+                icon: 'fas fa-adjust',
+                category: 'image',
+                tags: ['فلاتر', 'تأثيرات', 'ألوان']
+            },
+            'image-background-remover': {
+                title: 'إزالة الخلفية',
+                description: 'إزالة خلفية الصور بالذكاء الاصطناعي',
+                icon: 'fas fa-cut',
+                category: 'image',
+                tags: ['خلفية', 'ذكاء اصطناعي']
+            },
+            'image-batch-editor': {
+                title: 'تحرير مجمع',
+                description: 'تحرير عدة صور مرة واحدة',
+                icon: 'fas fa-layer-group',
+                category: 'image',
+                tags: ['مجموعة', 'دفعي']
+            },
+            'image-color-picker': {
+                title: 'أداة اختيار الألوان',
+                description: 'اختيار وتحليل الألوان من الصور',
+                icon: 'fas fa-palette',
+                category: 'image',
+                tags: ['ألوان', 'مقاييس', 'RGB']
+            },
+            'image-sketch': {
+                title: 'تحويل للرسم',
+                description: 'تحويل الصور لرسمات فنية',
+                icon: 'fas fa-pencil-alt',
+                category: 'image',
+                tags: ['رسم', 'فني', 'بداية']
+            },
+
+            // PDF Tools
+            'pdf-converter': {
+                title: 'تحويل PDF',
+                description: 'تحويل ملفات PDF لصيغ أخرى',
+                icon: 'fas fa-file-pdf',
+                category: 'pdf',
+                tags: ['تحويل', 'PDF', 'Word']
+            },
+            'pdf-merger': {
+                title: 'دمج PDF',
+                description: 'دمج عدة ملفات PDF في ملف واحد',
+                icon: 'fas fa-file-plus',
+                category: 'pdf',
+                tags: ['دمج', 'اتحاد', 'ملفات']
+            },
+            'pdf-splitter': {
+                title: 'تقسيم PDF',
+                description: 'تقسيم ملف PDF لصفحات منفصلة',
+                icon: 'fas fa-file-export',
+                category: 'pdf',
+                tags: ['تقسيم', 'صفحات', 'أقسام']
+            },
+            'pdf-compressor': {
+                title: 'ضغط PDF',
+                description: 'ضغط ملفات PDF لتقليل الحجم',
+                icon: 'fas fa-compress',
+                category: 'pdf',
+                tags: ['ضغط', 'حجم', 'مصغر']
+            },
+            'pdf-editor': {
+                title: 'تحرير PDF',
+                description: 'تحرير نصوص وصور ملفات PDF',
+                icon: 'fas fa-edit',
+                category: 'pdf',
+                tags: ['تحرير', 'نص', 'تعديل']
+            },
+            'pdf-extractor': {
+                title: 'استخراج المحتوى',
+                description: 'استخراج النصوص والصور من PDF',
+                icon: 'fas fa-extract',
+                category: 'pdf',
+                tags: ['استخراج', 'نص', 'صور']
+            },
+            'pdf-password-protector': {
+                title: 'حماية بكلمة مرور',
+                description: 'إضافة كلمة مرور لحماية PDF',
+                icon: 'fas fa-lock',
+                category: 'pdf',
+                tags: ['حماية', 'كلمة مرور', 'أمان']
+            },
+            'pdf-form-filler': {
+                title: 'ملء النماذج',
+                description: 'ملء نماذج PDF تلقائياً',
+                icon: 'fas fa-wpforms',
+                category: 'pdf',
+                tags: ['نماذج', 'ملء', 'تلقائي']
+            },
+            'pdf-signature': {
+                title: 'إضافة التوقيع',
+                description: 'إضافة توقيع رقمي لملفات PDF',
+                icon: 'fas fa-signature',
+                category: 'pdf',
+                tags: ['توقيع', 'رقمي', 'تعليق']
+            },
+            'pdf-reader': {
+                title: 'قارئ PDF',
+                description: 'قراءة وعرض ملفات PDF في المتصفح',
+                icon: 'fas fa-book-open',
+                category: 'pdf',
+                tags: ['قراءة', 'عرض', 'متصفح']
+            },
+
+            // Developer Tools
+            'json-formatter': {
+                title: 'تنسيق JSON',
+                description: 'تنسيق والتحقق من ملفات JSON',
+                icon: 'fas fa-code',
+                category: 'developer',
+                tags: ['JSON', 'تنسيق', 'تحقق']
+            },
+            'base64-encoder': {
+                title: 'ترميز Base64',
+                description: 'ترميز وفك ترميز النصوص والصور',
+                icon: 'fas fa-key',
+                category: 'developer',
+                tags: ['Base64', 'ترميز', 'تشفير']
+            },
+            'hash-generator': {
+                title: 'مولد الهاش',
+                description: 'توليد هاش MD5, SHA1, SHA256',
+                icon: 'fas fa-fingerprint',
+                category: 'developer',
+                tags: ['MD5', 'SHA1', 'هاش']
+            },
+            'url-shortener': {
+                title: 'اختصار الروابط',
+                description: 'اختصار الروابط الطويلة',
+                icon: 'fas fa-link',
+                category: 'developer',
+                tags: ['روابط', 'اختصار', 'URL']
+            },
+            'regex-tester': {
+                title: 'مختبر التعبيرات',
+                description: 'اختبار وتصحيح التعبيرات النمطية',
+                icon: 'fas fa-search',
+                category: 'developer',
+                tags: ['Regex', 'تعبير نمطي']
+            },
+            'code-formatter': {
+                title: 'تنسيق الكود',
+                description: 'تنسيق الكود بأشكال مختلفة',
+                icon: 'fas fa-align-left',
+                category: 'developer',
+                tags: ['كود', 'تنسيق', 'وضوح']
+            },
+            'sql-formatter': {
+                title: 'منسق SQL',
+                description: 'تنسيق وتحسين استعلامات SQL',
+                icon: 'fas fa-database',
+                category: 'developer',
+                tags: ['SQL', 'استعلام', 'قاعدة بيانات']
+            },
+            'jwt-decoder': {
+                title: 'فك ترميز JWT',
+                description: 'فك ترميز وتحويل JSON Web Tokens',
+                icon: 'fas fa-shield-alt',
+                category: 'developer',
+                tags: ['JWT', 'تشفير', 'أمان']
+            },
+            'web-scraper': {
+                title: 'كشط المواقع',
+                description: 'استخراج البيانات من صفحات الويب',
+                icon: 'fas fa-spider',
+                category: 'developer',
+                tags: ['كشط', 'بيانات', 'استخراج']
+            },
+            'api-tester': {
+                title: 'مختبر API',
+                description: 'اختبار وتحليل واجهات برمجة التطبيقات',
+                icon: 'fas fa-cloud-download-alt',
+                category: 'developer',
+                tags: ['API', 'HTTP', 'اختبار']
+            },
+
+            // SEO Tools
+            'keyword-researcher': {
+                title: 'بحث الكلمات المفتاحية',
+                description: 'ابحث عن أفضل الكلمات المفتاحية',
+                icon: 'fas fa-search-plus',
+                category: 'seo',
+                tags: ['كلمات مفتاحية', 'بحث', 'SEO']
+            },
+            'meta-tag-generator': {
+                title: 'مولد Meta Tags',
+                description: 'إنشاء meta tags محسنة لمحركات البحث',
+                icon: 'fas fa-tags',
+                category: 'seo',
+                tags: ['Meta Tags', 'SEO', 'عنوان']
+            },
+            'sitemap-generator': {
+                title: 'مولد خريطة الموقع',
+                description: 'إنشاء sitemap.xml تلقائياً',
+                icon: 'fas fa-sitemap',
+                category: 'seo',
+                tags: ['خريطة موقع', 'sitemap', 'SEO']
+            },
+            'robots-txt-generator': {
+                title: 'مولد robots.txt',
+                description: 'إنشاء ملف robots.txt محسن',
+                icon: 'fas fa-robot',
+                category: 'seo',
+                tags: ['robots.txt', 'SEO', 'محركات بحث']
+            },
+            'schema-markup-generator': {
+                title: 'Schema Markup',
+                description: 'إنشاء Structured Data markup',
+                icon: 'fas fa-code',
+                category: 'seo',
+                tags: ['Schema', 'Structured Data', 'JSON-LD']
+            },
+            'content-analyzer': {
+                title: 'محلل المحتوى',
+                description: 'تحليل كثافة الكلمات المفتاحية',
+                icon: 'fas fa-chart-line',
+                category: 'seo',
+                tags: ['تحليل', 'كثافة', 'محتوى']
+            },
+            'page-speed-tester': {
+                title: 'اختبار سرعة الصفحة',
+                description: 'قياس أداء وسرعة تحميل الموقع',
+                icon: 'fas fa-tachometer-alt',
+                category: 'seo',
+                tags: ['سرعة', 'أداء', 'تحميل']
+            },
+            'backlink-checker': {
+                title: 'فحص الروابط العكسية',
+                description: 'فحص وتحليل الروابط الخارجية',
+                icon: 'fas fa-external-link-alt',
+                category: 'seo',
+                tags: ['روابط عكسية', 'تحليل', 'SEO']
+            },
+            'domain-authority-checker': {
+                title: 'فحص Domain Authority',
+                description: 'قياس قوة وحصة الموقع',
+                icon: 'fas fa-globe',
+                category: 'seo',
+                tags: ['Domain Authority', 'مقاطعة', 'SEO']
+            },
+            'google-ranking-checker': {
+                title: 'فحص ترتيب Google',
+                description: 'تتبع ترتيب الموقع في نتائج البحث',
+                icon: 'fab fa-google',
+                category: 'seo',
+                tags: ['Google', 'ترتيب', 'SEO']
+            },
+
+            // AI Tools
+            'ai-image-generator': {
+                title: 'مولد الصور بالذكاء الاصطناعي',
+                description: 'إنشاء صور فنية بالذكاء الاصطناعي',
+                icon: 'fas fa-magic',
+                category: 'ai',
+                tags: ['AI', 'صور', 'فني']
+            },
+            'ai-text-generator': {
+                title: 'مولد النصوص',
+                description: 'كتابة النصوص والمحتوى بالذكاء الاصطناعي',
+                icon: 'fas fa-feather-alt',
+                category: 'ai',
+                tags: ['AI', 'نص', 'محتوى']
+            },
+            'ai-translator': {
+                title: 'مترجم ذكي',
+                description: 'ترجمة متقدمة تدعم السياق',
+                icon: 'fas fa-language',
+                category: 'ai',
+                tags: ['ترجمة', 'AI', 'لغات']
+            },
+            'ai-summarizer': {
+                title: 'ملخص ذكي',
+                description: 'تلخيص النصوص الطويلة تلقائياً',
+                icon: 'fas fa-compress-alt',
+                category: 'ai',
+                tags: ['تلخيص', 'AI', 'نص']
+            },
+            'ai-code-assistant': {
+                title: 'مساعد البرمجة',
+                description: 'مساعد البرمجة بالذكاء الاصطناعي',
+                icon: 'fas fa-code',
+                category: 'ai',
+                tags: ['برمجة', 'AI', 'مساعد']
+            },
+            'ai-chatbot': {
+                title: 'روبوت دردشة',
+                description: 'روبوت دردشة تفاعلي ذكي',
+                icon: 'fas fa-comments',
+                category: 'ai',
+                tags: ['دردشة', 'AI', 'روبوت']
+            },
+            'ai-data-analyzer': {
+                title: 'محلل البيانات',
+                description: 'تحليل البيانات بالذكاء الاصطناعي',
+                icon: 'fas fa-chart-bar',
+                category: 'ai',
+                tags: ['بيانات', 'AI', 'تحليل']
+            },
+            'ai-image-analyzer': {
+                title: 'محلل الصور',
+                description: 'تحليل وفهم محتوى الصور',
+                icon: 'fas fa-eye',
+                category: 'ai',
+                tags: ['صور', 'AI', 'تحليل']
+            },
+            'ai-audio-transcriber': {
+                title: 'مُسَمِّع صوتي',
+                description: 'تحويل الملفات الصوتية لنصوص',
+                icon: 'fas fa-microphone-alt',
+                category: 'ai',
+                tags: ['صوتي', 'تحويل', 'AI']
+            },
+            'ai-video-analyzer': {
+                title: 'محلل الفيديو',
+                description: 'تحليل وفهم محتوى الفيديوهات',
+                icon: 'fas fa-video',
+                category: 'ai',
+                tags: ['فيديو', 'AI', 'تحليل']
+            },
+
+            // Security Tools
+            'password-generator': {
+                title: 'مولد كلمات المرور',
+                description: 'توليد كلمات مرور قوية وآمنة',
+                icon: 'fas fa-key',
+                category: 'security',
+                tags: ['كلمة مرور', 'أمان', 'قوة']
+            },
+            'security-scanner': {
+                title: 'فاحص الأمان',
+                description: 'فحص نقاط الضعف في المواقع',
+                icon: 'fas fa-shield-alt',
+                category: 'security',
+                tags: ['أمان', 'فحص', 'ثغرات']
+            },
+            'ssl-checker': {
+                title: 'فاحص SSL',
+                description: 'فحص شهادة SSL للموقع',
+                icon: 'fas fa-lock',
+                category: 'security',
+                tags: ['SSL', 'شهادة', 'تشفير']
+            },
+            'whois-lookup': {
+                title: 'البحث عن WHOIS',
+                description: 'البحث عن معلومات النطاق',
+                icon: 'fas fa-info-circle',
+                category: 'security',
+                tags: ['WHOIS', 'نطاق', 'معلومات']
+            },
+            'port-scanner': {
+                title: 'فاحص المنافذ',
+                description: 'فحص المنافذ المفتوحة للموقع',
+                icon: 'fas fa-network-wired',
+                category: 'security',
+                tags: ['منافذ', 'فحص', 'شبكة']
+            },
+            'ip-lookup': {
+                title: 'البحث عن IP',
+                description: 'معلومات مفصلة عن عنوان IP',
+                icon: 'fas fa-globe',
+                category: 'security',
+                tags: ['IP', 'عنوان', 'شبكة']
+            },
+            'dns-lookup': {
+                title: 'DNS Lookup',
+                description: 'البحث عن سجلات DNS',
+                icon: 'fas fa-server',
+                category: 'security',
+                tags: ['DNS', 'سجلات', 'شبكة']
+            },
+            'threat-intelligence': {
+                title: 'معلومات التهديدات',
+                description: 'فحص التهديدات الأمنية',
+                icon: 'fas fa-exclamation-triangle',
+                category: 'security',
+                tags: ['تهديدات', 'أمان', 'ذكاء']
+            },
+            'phishing-detector': {
+                title: 'كاشف التصيد',
+                description: 'كشف مواقع التصيد والاحتيال',
+                icon: 'fas fa-fish',
+                category: 'security',
+                tags: ['تصيد', 'احتيال', 'كشف']
+            },
+            'malware-scanner': {
+                title: 'فاحص البرامج الضارة',
+                description: 'فحص المواقع للبحث عن برامج ضارة',
+                icon: 'fas fa-bug',
+                category: 'security',
+                tags: ['برامج ضارة', 'فحص', 'أمان']
+            },
+
+            // Design Tools
+            'logo-designer': {
+                title: 'مصمم الشعارات',
+                description: 'إنشاء شعارات احترافية',
+                icon: 'fas fa-drafting-compass',
+                category: 'design',
+                tags: ['شعار', 'تصميم', 'علامة تجارية']
+            },
+            'color-palette-generator': {
+                title: 'مولد لوحة الألوان',
+                description: 'إنشاء مجموعات ألوان متناسقة',
+                icon: 'fas fa-palette',
+                category: 'design',
+                tags: ['ألوان', 'تناسق', 'تصميم']
+            },
+            'font-pairing': {
+                title: 'اقتراح الخطوط',
+                description: 'اقتراح خطوط متناسقة للتصميم',
+                icon: 'fas fa-font',
+                category: 'design',
+                tags: ['خطوط', 'اقتراح', 'تناسق']
+            },
+            'gradient-generator': {
+                title: 'مولد التدرجات',
+                description: 'إنشاء تدرجات لونية جميلة',
+                icon: 'fas fa-adjust',
+                category: 'design',
+                tags: ['تدرجات', 'ألوان', 'مؤثرات']
+            },
+            'qr-code-generator': {
+                title: 'مولد QR Codes',
+                description: 'إنشاء رموز QR فنية',
+                icon: 'fas fa-qrcode',
+                category: 'design',
+                tags: ['QR', 'رمز', 'مسح']
+            },
+            'barcode-generator': {
+                title: 'مولد الباركود',
+                description: 'إنشاء باركود للمتاجر',
+                icon: 'fas fa-barcode',
+                category: 'design',
+                tags: ['باركود', 'منتجات', 'متاجر']
+            },
+            'infographic-maker': {
+                title: 'صانع الإنفوجرافيك',
+                description: 'إنشاء إنفوجرافيك احترافي',
+                icon: 'fas fa-chart-pie',
+                category: 'design',
+                tags: ['إنفوجرافيك', 'بيانات', 'عرض']
+            },
+            'poster-designer': {
+                title: 'مصمم البوسترات',
+                description: 'إنشاء بوسترات إعلانية',
+                icon: 'fas fa-image',
+                category: 'design',
+                tags: ['بوسترات', 'إعلان', 'تصميم']
+            },
+            'icon-library': {
+                title: 'مكتبة الأيقونات',
+                description: 'مكتبة واسعة من الأيقونات',
+                icon: 'fas fa-icons',
+                category: 'design',
+                tags: ['أيقونات', 'مكتبة', 'تصميم']
+            },
+            'social-media-template': {
+                title: 'قوالب وسائل التواصل',
+                description: 'قوالب احترافية لوسائل التواصل',
+                icon: 'fas fa-share-alt',
+                category: 'design',
+                tags: ['وسائل التواصل', 'قوالب', 'شبكات اجتماعية']
+            },
+
+            // Productivity Tools
+            'todo-list': {
+                title: 'قائمة المهام',
+                description: 'إدارة المهام والمشاريع',
+                icon: 'fas fa-tasks',
+                category: 'productivity',
+                tags: ['مهام', 'إدارة', 'مشاريع']
+            },
+            'calendar': {
+                title: 'التقويم الذكي',
+                description: 'تقويم ذكي مع تذكيرات',
+                icon: 'fas fa-calendar-alt',
+                category: 'productivity',
+                tags: ['تقويم', 'تذكيرات', 'تخطيط']
+            },
+            'note-taking': {
+                title: 'ملاحظات ذكية',
+                description: 'كتابة وتنظيم الملاحظات',
+                icon: 'fas fa-sticky-note',
+                category: 'productivity',
+                tags: ['ملاحظات', 'كتابة', 'تنظيم']
+            },
+            'time-tracker': {
+                title: 'متتبع الوقت',
+                description: 'تتبع الوقت المبذول في المهام',
+                icon: 'fas fa-clock',
+                category: 'productivity',
+                tags: ['وقت', 'تتبع', 'مشاريع']
+            },
+            'project-manager': {
+                title: 'مدير المشاريع',
+                description: 'إدارة المشاريع والفرق',
+                icon: 'fas fa-project-diagram',
+                category: 'productivity',
+                tags: ['مشاريع', 'فرق', 'إدارة']
+            },
+            'document-collaboration': {
+                title: 'تعاون الوثائق',
+                description: 'التعاون في كتابة الوثائق',
+                icon: 'fas fa-users',
+                category: 'productivity',
+                tags: ['تعاون', 'وثائق', 'فرق']
+            },
+            'meeting-scheduler': {
+                title: 'منسق الاجتماعات',
+                description: 'جدولة وتنظيم الاجتماعات',
+                icon: 'fas fa-handshake',
+                category: 'productivity',
+                tags: ['اجتماعات', 'جدولة', 'تنظيم']
+            },
+            'invoice-generator': {
+                title: 'مولد الفواتير',
+                description: 'إنشاء فواتير احترافية',
+                icon: 'fas fa-file-invoice',
+                category: 'productivity',
+                tags: ['فواتير', 'احترافية', 'مالية']
+            },
+            'contract-builder': {
+                title: 'منشئ العقود',
+                description: 'إنشاء عقود قانونية',
+                icon: 'fas fa-file-contract',
+                category: 'productivity',
+                tags: ['عقود', 'قانونية', 'نماذج']
+            },
+            'contact-manager': {
+                title: 'مدير جهات الاتصال',
+                description: 'إدارة جهات الاتصال',
+                icon: 'fas fa-address-book',
+                category: 'productivity',
+                tags: ['جهات اتصال', 'إدارة', 'عناوين']
+            },
+
+            // Utilities
+            'unit-converter': {
+                title: 'محول الوحدات',
+                description: 'تحويل بين وحدات القياس المختلفة',
+                icon: 'fas fa-balance-scale',
+                category: 'utilities',
+                tags: ['وحدات', 'تحويل', 'قياسات']
+            },
+            'currency-converter': {
+                title: 'محول العملات',
+                description: 'تحويل العملات مع الأسعار الحية',
+                icon: 'fas fa-money-bill',
+                category: 'utilities',
+                tags: ['عملات', 'تحويل', 'أسعار']
+            },
+            'weather-app': {
+                title: 'تطبيق الطقس',
+                description: 'الطقس الحالي والتوقعات',
+                icon: 'fas fa-cloud-sun',
+                category: 'utilities',
+                tags: ['طقس', 'توقعات', 'مناخ']
+            },
+            'calculator': {
+                title: 'آلة حاسبة ذكية',
+                description: 'حاسبة متقدمة مع حفظ التاريخ',
+                icon: 'fas fa-calculator',
+                category: 'utilities',
+                tags: ['حاسبة', 'حساب', 'رياضيات']
+            },
+            'random-generator': {
+                title: 'مولد الأرقام العشوائية',
+                description: 'توليد أرقام عشوائية',
+                icon: 'fas fa-dice',
+                category: 'utilities',
+                tags: ['عشوائي', 'أرقام', 'توليد']
+            },
+            'qr-scanner': {
+                title: 'ماسح QR',
+                description: 'قراءة رموز QR من الصور',
+                icon: 'fas fa-qrcode',
+                category: 'utilities',
+                tags: ['QR', 'ماسح', 'قراءة']
+            },
+            'text-counter': {
+                title: 'عداد النصوص',
+                description: 'حساب الكلمات والحروف',
+                icon: 'fas fa-sort-numeric-up',
+                category: 'utilities',
+                tags: ['حساب', 'كلمات', 'حروف']
+            },
+            'lorem-generator': {
+                title: 'مولد النص الوهمي',
+                description: 'إنشاء نصوص وهمية للتصميم',
+                icon: 'fas fa-text-width',
+                category: 'utilities',
+                tags: ['نص وهمي', 'إشارة', 'تخطيط']
+            },
+            'color-picker': {
+                title: 'أداة اختيار الألوان',
+                description: 'اختيار وحفظ الألوان',
+                icon: 'fas fa-palette',
+                category: 'utilities',
+                tags: ['ألوان', 'اختيار', 'حفظ']
+            },
+            'text-to-speech': {
+                title: 'تحويل النص لصوت',
+                description: 'تحويل النصوص لصوت مسموع',
+                icon: 'fas fa-volume-up',
+                category: 'utilities',
+                tags: ['صوت', 'تحويل', 'مسموع']
+            }
+        };
+
+        // Categories Data
+        const categoriesData = {
+            'image': { name: 'أدوات الصور', icon: 'fas fa-image', color: '#3b82f6' },
+            'pdf': { name: 'أدوات PDF', icon: 'fas fa-file-pdf', color: '#ef4444' },
+            'developer': { name: 'أدوات التطوير', icon: 'fas fa-code', color: '#10b981' },
+            'seo': { name: 'أدوات SEO', icon: 'fas fa-search', color: '#f59e0b' },
+            'ai': { name: 'أدوات الذكاء الاصطناعي', icon: 'fas fa-brain', color: '#8b5cf6' },
+            'security': { name: 'أدوات الأمان', icon: 'fas fa-shield-alt', color: '#dc2626' },
+            'design': { name: 'أدوات التصميم', icon: 'fas fa-paint-brush', color: '#ec4899' },
+            'productivity': { name: 'أدوات الإنتاجية', icon: 'fas fa-tasks', color: '#06b6d4' },
+            'utilities': { name: 'أدوات مساعدة', icon: 'fas fa-tools', color: '#6b7280' }
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Set default section
+            showSection('dashboard');
+            
+            // Populate category tabs
+            populateCategoryTabs();
+            
+            // Populate tools grid
+            populateToolsGrid();
+            
+            // Populate recent tools
+            populateRecentTools();
+            
+            // Add event listeners
+            addEventListeners();
+        }
+
+        function populateCategoryTabs() {
+            const categoryTabs = document.getElementById('categoryTabs');
+            const categories = Object.keys(categoriesData);
+            
+            // Add "All" tab
+            const allTab = document.createElement('button');
+            allTab.className = 'category-tab active';
+            allTab.innerHTML = '<i class="fas fa-th"></i> جميع الأدوات';
+            allTab.setAttribute('data-category', 'all');
+            categoryTabs.appendChild(allTab);
+            
+            // Add category tabs
+            categories.forEach((category, index) => {
+                const data = categoriesData[category];
+                const tab = document.createElement('button');
+                tab.className = 'category-tab';
+                tab.innerHTML = `<i class="${data.icon}"></i> ${data.name}`;
+                tab.setAttribute('data-category', category);
+                tab.setAttribute('data-aos', 'fade-up');
+                tab.setAttribute('data-aos-delay', (index * 50).toString());
+                categoryTabs.appendChild(tab);
+            });
+            
+            // Add category tab event listeners
+            categoryTabs.querySelectorAll('.category-tab').forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Remove active class from all tabs
+                    categoryTabs.querySelectorAll('.category-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    
+                    // Add active class to clicked tab
+                    tab.classList.add('active');
+                    
+                    // Filter tools
+                    const category = tab.getAttribute('data-category');
+                    filterTools(category);
+                });
+            });
+        }
+
+        function populateToolsGrid() {
+            const toolsGrid = document.getElementById('toolsGrid');
+            toolsGrid.innerHTML = '';
+            
+            Object.entries(toolsData).forEach(([id, tool], index) => {
+                const toolCard = createToolCard(id, tool, index);
+                toolsGrid.appendChild(toolCard);
+            });
+        }
+
+        function createToolCard(id, tool, index) {
+            const card = document.createElement('div');
+            card.className = 'tool-card';
+            card.setAttribute('data-aos', 'fade-up');
+            card.setAttribute('data-aos-delay', (index * 50).toString());
+            
+            const category = categoriesData[tool.category];
+            const gradientColors = [
+                'linear-gradient(135deg, #3b82f6, #1d4ed8)',
+                'linear-gradient(135deg, #10b981, #059669)',
+                'linear-gradient(135deg, #f59e0b, #d97706)',
+                'linear-gradient(135deg, #ef4444, #dc2626)',
+                'linear-gradient(135deg, #8b5cf6, #7c3aed)',
+                'linear-gradient(135deg, #06b6d4, #0891b2)'
+            ];
+            
+            const randomGradient = gradientColors[index % gradientColors.length];
+            
+            card.innerHTML = `
+                <div class="tool-icon" style="background: ${randomGradient}">
+                    <i class="${tool.icon}"></i>
+                </div>
+                <h3 class="tool-title">${tool.title}</h3>
+                <p class="tool-description">${tool.description}</p>
+                <div class="tool-tags">
+                    ${tool.tags.map(tag => `<span class="tool-tag">${tag}</span>`).join('')}
+                </div>
+            `;
+            
+            card.addEventListener('click', () => openToolModal(id, tool));
+            
+            return card;
+        }
+
+        function filterTools(category) {
+            const toolsGrid = document.getElementById('toolsGrid');
+            const cards = toolsGrid.querySelectorAll('.tool-card');
+            
+            cards.forEach(card => {
+                const toolId = card.querySelector('.tool-title').textContent;
+                const tool = Object.values(toolsData).find(t => t.title === toolId);
+                
+                if (category === 'all' || tool.category === category) {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in-up');
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('fade-in-up');
+                }
+            });
+        }
+
+        function populateRecentTools() {
+            const recentTools = document.getElementById('recentTools');
+            const recentToolsData = Object.entries(toolsData).slice(0, 8);
+            
+            recentToolsData.forEach(([id, tool], index) => {
+                const toolCard = createToolCard(id, tool, index);
+                recentTools.appendChild(toolCard);
+            });
+        }
+
+        function openToolModal(toolId, tool) {
+            const modal = document.getElementById('toolModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.textContent = tool.title;
+            
+            modalBody.innerHTML = `
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <i class="${tool.icon}"></i>
+                    </div>
+                    <div class="upload-text">اسحب الملفات هنا أو انقر للاختيار</div>
+                    <div class="upload-subtext">${tool.description}</div>
+                    <button class="upload-btn">
+                        <i class="fas fa-upload"></i>
+                        اختر ملف
+                    </button>
+                    <input type="file" id="fileInput" style="display: none;" accept="*/*">
+                </div>
+                
+                <div class="settings-panel" id="settingsPanel" style="display: none;">
+                    <h4 class="settings-title">الإعدادات</h4>
+                    <div class="setting-item">
+                        <label class="setting-label">جودة الإخراج</label>
+                        <input type="range" class="setting-range" min="10" max="100" value="80" id="qualitySlider">
+                        <div class="setting-value" id="qualityValue">80%</div>
+                    </div>
+                    <div class="setting-item">
+                        <label class="setting-label">تنسيق الإخراج</label>
+                        <select class="setting-input" id="formatSelect">
+                            <option value="auto">تلقائي</option>
+                            <option value="jpg">JPG</option>
+                            <option value="png">PNG</option>
+                            <option value="webp">WebP</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-primary btn-large" id="processBtn">
+                        <i class="fas fa-play"></i>
+                        ابدأ المعالجة
+                    </button>
+                    <button class="btn btn-secondary btn-large" id="resetBtn">
+                        <i class="fas fa-undo"></i>
+                        إعادة تعيين
+                    </button>
+                </div>
+            `;
+            
+            // Add event listeners
+            setupModalEventListeners(toolId);
+            
+            // Show modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function setupModalEventListeners(toolId) {
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('fileInput');
+            const processBtn = document.getElementById('processBtn');
+            const resetBtn = document.getElementById('resetBtn');
+            const modalClose = document.getElementById('modalClose');
+            const modal = document.getElementById('toolModal');
+            
+            // Upload area click
+            uploadArea.addEventListener('click', () => {
+                fileInput.click();
+            });
+            
+            // File input change
+            fileInput.addEventListener('change', handleFileSelect);
+            
+            // Drag and drop
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+            
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+            
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const files = e.dataTransfer.files;
+                handleFiles(files);
+            });
+            
+            // Process button
+            processBtn.addEventListener('click', () => {
+                processTool(toolId);
+            });
+            
+            // Reset button
+            resetBtn.addEventListener('click', () => {
+                resetModal();
+            });
+            
+            // Close modal
+            modalClose.addEventListener('click', closeModal);
+            
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    closeModal();
+                }
+            });
+            
+            // Escape key
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        }
+
+        function handleFileSelect(e) {
+            const files = e.target.files;
+            handleFiles(files);
+        }
+
+        function handleFiles(files) {
+            if (files.length > 0) {
+                const uploadArea = document.getElementById('uploadArea');
+                const settingsPanel = document.getElementById('settingsPanel');
+                
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">
+                        <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+                    </div>
+                    <div class="upload-text">تم رفع الملف بنجاح!</div>
+                    <div class="upload-subtext">${files[0].name} (${formatFileSize(files[0].size)})</div>
+                `;
+                
+                settingsPanel.style.display = 'block';
+            }
+        }
+
+        function processTool(toolId) {
+            const processBtn = document.getElementById('processBtn');
+            const originalText = processBtn.innerHTML;
+            
+            // Show processing state
+            processBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> جاري المعالجة...';
+            processBtn.disabled = true;
+            
+            // Simulate processing
+            setTimeout(() => {
+                // Show success state
+                processBtn.innerHTML = '<i class="fas fa-check"></i> تم بنجاح!';
+                processBtn.style.background = 'var(--success-color)';
+                
+                // Show result
+                showResult(toolId);
+                
+                // Reset after delay
+                setTimeout(() => {
+                    processBtn.innerHTML = originalText;
+                    processBtn.style.background = '';
+                    processBtn.disabled = false;
+                }, 2000);
+            }, 3000);
+        }
+
+        function showResult(toolId) {
+            const modalBody = document.getElementById('modalBody');
+            const resultArea = document.createElement('div');
+            resultArea.className = 'result-area';
+            resultArea.innerHTML = `
+                <h4>نتيجة المعالجة</h4>
+                <p>تمت معالجة الملف بنجاح باستخدام ${toolId}</p>
+                <button class="download-btn">
+                    <i class="fas fa-download"></i>
+                    تحميل النتيجة
+                </button>
+            `;
+            
+            modalBody.appendChild(resultArea);
+        }
+
+        function resetModal() {
+            const uploadArea = document.getElementById('uploadArea');
+            const settingsPanel = document.getElementById('settingsPanel');
+            const modalBody = document.getElementById('modalBody');
+            
+            // Find and remove result area
+            const resultArea = modalBody.querySelector('.result-area');
+            if (resultArea) {
+                resultArea.remove();
+            }
+            
+            // Reset upload area
+            const toolId = document.getElementById('modalTitle').textContent;
+            const tool = Object.values(toolsData).find(t => t.title === toolId);
+            
+            if (tool) {
+                uploadArea.innerHTML = `
+                    <div class="upload-icon">
+                        <i class="${tool.icon}"></i>
+                    </div>
+                    <div class="upload-text">اسحب الملفات هنا أو انقر للاختيار</div>
+                    <div class="upload-subtext">${tool.description}</div>
+                    <button class="upload-btn">
+                        <i class="fas fa-upload"></i>
+                        اختر ملف
+                    </button>
+                    <input type="file" id="fileInput" style="display: none;" accept="*/*">
+                `;
+                
+                // Re-add event listeners
+                const fileInput = uploadArea.querySelector('#fileInput');
+                const uploadBtn = uploadArea.querySelector('.upload-btn');
+                
+                uploadBtn.addEventListener('click', () => {
+                    fileInput.click();
+                });
+                
+                fileInput.addEventListener('change', handleFileSelect);
+            }
+            
+            settingsPanel.style.display = 'none';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('toolModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function addEventListeners() {
+            // Search functionality
+            const searchInput = document.getElementById('searchInput');
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase();
+                searchTools(query);
+            });
+            
+            // Filter button
+            const filterBtn = document.getElementById('filterBtn');
+            filterBtn.addEventListener('click', () => {
+                // Toggle filter dropdown (implement if needed)
+                console.log('Filter clicked');
+            });
+            
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            mobileMenuToggle.addEventListener('click', () => {
+                // Toggle mobile menu (implement if needed)
+                console.log('Mobile menu clicked');
+            });
+        }
+
+        function searchTools(query) {
+            const toolsGrid = document.getElementById('toolsGrid');
+            const cards = toolsGrid.querySelectorAll('.tool-card');
+            
+            cards.forEach(card => {
+                const title = card.querySelector('.tool-title').textContent.toLowerCase();
+                const description = card.querySelector('.tool-description').textContent.toLowerCase();
+                const tags = Array.from(card.querySelectorAll('.tool-tag')).map(tag => tag.textContent.toLowerCase());
+                
+                const matchesSearch = title.includes(query) || 
+                                    description.includes(query) || 
+                                    tags.some(tag => tag.includes(query));
+                
+                if (matchesSearch || query === '') {
+                    card.style.display = 'block';
+                    card.classList.add('fade-in-up');
+                } else {
+                    card.style.display = 'none';
+                    card.classList.remove('fade-in-up');
+                }
+            });
+        }
+
+        // Initialize dashboard stats animation
+        document.addEventListener('DOMContentLoaded', function() {
+            animateStats();
+        });
+
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            statNumbers.forEach((stat, index) => {
+                const finalValue = stat.textContent;
+                const numericValue = parseInt(finalValue.replace(/\D/g, ''));
+                
+                if (!isNaN(numericValue)) {
+                    animateValue(stat, 0, numericValue, 2000, index * 200, finalValue);
+                }
+            });
+        }
+
+        function animateValue(element, start, end, duration, delay, originalText) {
+            setTimeout(() => {
+                const startTime = performance.now();
+                
+                function update(currentTime) {
+                    const elapsed = currentTime - startTime;
+                    const progress = Math.min(elapsed / duration, 1);
+                    
+                    const current = Math.floor(start + (end - start) * progress);
+                    element.textContent = originalText.replace(/\d+/, current);
+                    
+                    if (progress < 1) {
+                        requestAnimationFrame(update);
+                    }
+                }
+                
+                requestAnimationFrame(update);
+            }, delay);
+        }
+    </script>
+</body>
+</html>
